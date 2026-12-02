@@ -1,0 +1,66 @@
+[Windows OCR]
+Middle DevOps/SRE Engineer
+@ BidHub
+$ GCORE
+@ ., Poland, Georgia, Serbia, Cyprus
+O Profile
+Job
+Apply
+Nikola I
+performance, and production availability. Investigated Linux infrastructure failures using systemd, journald, dmesg, kernel
+diagnostics, SMART storage metrics, and network interface statistics to identify underlying operational problems.
+JOB DETAILS
+Resolved networking issues involving routing, DNS, firewall configuration, TLS certificates, MTU settings, jumbo frames,
+Middle DevOps/SRE Engineer
+and connectivity using tcpdump, Wireshark, ethtool, and iproute2. Maintained Kubernetes environments by
+Gcore
+troubleshooting control plane services, container networking, persistent storage, ingress configuration, workload
+Applied to this company 4 days ago O
+scheduling, and operator-managed infrastructure resources. Automated infrastructure configuration changes through Git-
+Poland Remote
+based workflows, Argo CD, Helm charts, Helmfile, and CIICD pipelines, supporting controlled and reproducible
+deployment operations. Supported GPU-enabled infrastructure by configuring NVIDIA drivers, CUDA dependencies,
+Mid Level
+Full time
+NVIDIA Container Toolkit, GPU device plugins, and monitoring capabilities for accelerated workloads. Maintained
+Salary unspecified
+virtualized and cloud infrastructure environments using OpenStack, KVM, and QEMU technologies, supporting compute
+Found 13 days ago
+provisioning, resource management, and infrastructure lifecycle operations. Participated in production incident response,
+root cause analysis, infrastructure maintenance planning, and capacity management while applying service-level
+Expiration date unspecified
+indicators to operational reliability assessments.
+TLS Hardware Troubleshooting
+DNS Grafana
+Show all
+Job Qualified!
+Automation & Data Engineer 2019 - 2022
+Mark as Disqualified
+2
+All criteria were met.
+oo
+Invensis
+Developed infrastructure and operational automation workflows supporting Linux-hosted services, scheduled data
+@ BidHub saved you about lh 10m
+processing, enterprise integrations, and repeatable execution of business-critical processing activities. Maintained Linux
+O Autofill 14 Fields
+application environments and deployment workflows, managing service configuration, application dependencies,
+q Al Answe(9, ang C.L in .hpp!y.
+operational troubleshooting, and environment consistency across data processing services. Automated recurring
+deployment and configuration procedures, reducing dependence on manual operational steps while supporting consistent
+•É• Apply Agent
+execution of application and data pipeline releases. Developed backend automation services and enterprise integration
+workflows, supporting reliable information exchange between operational applications, databases, and downstream
+Auto Apply by Agent
+analytical processing systems. Built ETL pipelines and scheduled data processing workflows, implementing validation
+procedures and operational checks to maintain reliable execution across interconnected enterprise systems. Optimized
+SQL queries and relational database operations supporting data processing applications, reporting workloads, and
+@ You already applied before!
+recurring operational tasks with attention to database performance. Implemented application monitoring and operational
+diagnostics for scheduled jobs, backend services, and data pipelines to support timely identification of processing failures.
+Maintained cloud-hosted application services and associated deployment configurations, supporting infrastructure
+changes, application availability, and consistent operation of automated processing environments. Investigated
+application errors, integration failures, and database processing issues, using operational logs and validation results to
+identify underlying causes and coordinate remediation. Documented deployment procedures, configuration requirements,
+operational dependencies, troubleshooting workflows, and data processing rules to support maintainability and consistent
+infrastructure-related operational practices.

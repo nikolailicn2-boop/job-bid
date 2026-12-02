@@ -1,0 +1,68 @@
+[Windows OCR]
+Middle DevOps/SRE Engineer
+@ BidHub
+$ GCORE
+Poland, Georgia, Serbia, Cyprus
+O Profile
+Job
+Apply
+Nikola I
+Serbia
+Belgrade
++381
+0621113713
+X
+DETAILS
+•Middle DevOps/SRE Engineer
+Use search
+Gcore
+to this company 4 days ago O
+Experience
++ Add
+Poland Remote
+Senior Software Engineer 2025 - Present
+Mid Level
+Full time
+2
+Gualdev lnc
+Salary unspecified
+Found 13 days ago
+Infrastructure Automation & Cl/CDAnsible, Terraform, Python, Bash, Infrastructure as Code, Git,Cl/CD PipelinesMonitoring
+Expiration date unspecified
+& Site Reliability EngineeringVlctoriaMetrics, Prometheus, Grafana, Alertmanager, NodeExporter, NVIDIA DCGM, Root
+Cause Analysis, IncidentManagement, SLI/SLOCloud IaaS & Infrastructure OperationsEdge Cloud IaaS, OpenStack, KVM
+TLS Hardware Troubleshooting
+DNS Grafana
+Show all
+and QEMU, InfrastructureMaintenance, Capacity Management Automated bare-metal server provisioning and
+infrastructure lifecycle management using Ansible, Terraform, Python, Bash, and PXE workflows, supporting consistent
+Job Qualified!
+Mark as Disqualified
+deployment and configuration across Linux environments. Diagnosed and resolved server hardware issues involving
+All criteria were met.
+GPUs, CPUs, memory, network interfaces, storage devices, and power supplies using IPMI, Redfish, and system
+diagnostics. Implemented infrastructure monitoring using VictoriaMetrics, Prometheus, Grafana, Alertmanager, and Node
+@ BidHub saved you about lh 10m
+Exporter, supporting proactive detection of hardware degradation, resource saturation, and service availability issues.
+O Autofill 14 Fields
+Troubleshot NVIDIA GPU infrastructure using nvidia-smi, DCGM, CUDA diagnostics, Xid error analysis, ECC monitoring,
+PCIe connectivity checks, and GPU thermal performance metrics. Investigated complex networking incidents involving
+q Al Answe(9, ang C.L in .hpp!y.
+DNS resolution, routing, firewall rules, TLS connectivity, MTU mismatches, packet fragmentation, and throughput
+degradation using tcpdump and iproute2. Maintained Kubernetes infrastructure across control plane components, CNI
+•É• Apply Agent
+networking, CSI storage, operators, custom resources, ingress controllers, and GPU workload scheduling environments.
+Auto Apply by Agent
+Implemented GitOps deployment workflows using Argo CD, Helm, Helmfile, Git repositories, and CI/CD pipelines to
+maintain version-controlled infrastructure configurations and repeatable releases. Planned infrastructure maintenance
+activities covering firmware updates, BIOS configuration, RAID health, NVMe diagnostics, component replacement,
+You already applied before!
+capacity considerations, and post-maintenance infrastructure validation. Investigated high-performance GPU networking
+issues across RDMA, InfiniBand, RoCE, NCCL communication, and network interface configuration to support reliable
+distributed computational workloads. Coordinated infrastructure incident investigation, root cause analysis, maintenance
+scheduling, and remediation activities while documenting operational procedures, monitoring requirements, and service
+reliability considerations.
+Senior Software Engineer 2023 - 2025
+2
+oo
+Nimi

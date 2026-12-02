@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Acme Careers</title>
+<style>.dropdown-results{display:none;border:1px solid #ccc}.open .dropdown-results{display:block}</style></head>
+<body class="iCIMS_MainWrapper">
+<form id="profileform">
+ <div id="page1">
+  <div class="iCIMS_TableRow"><label for="resume_upload" class="iCIMS_InfoMsg_Label">Upload Resume / CV</label>
+   <input type="file" id="resume_upload" name="resume_upload" accept=".pdf,.doc,.docx"><span id="resume_name"></span></div>
+  <div class="iCIMS_TableRow"><label for="PersonProfileFields.FirstName" class="iCIMS_InfoMsg_Label">First Name <span class="iCIMS_Required">*</span></label>
+   <input id="PersonProfileFields.FirstName" name="PersonProfileFields.FirstName" type="text"></div>
+  <div class="iCIMS_TableRow"><label for="PersonProfileFields.LastName" class="iCIMS_InfoMsg_Label">Last Name <span class="iCIMS_Required">*</span></label>
+   <input id="PersonProfileFields.LastName" name="PersonProfileFields.LastName" type="text"></div>
+  <div class="iCIMS_TableRow"><label for="PersonProfileFields.Email" class="iCIMS_InfoMsg_Label">Email <span class="iCIMS_Required">*</span></label>
+   <input id="PersonProfileFields.Email" type="email"></div>
+  <div class="iCIMS_TableRow"><label for="PersonProfileFields.Country" class="iCIMS_InfoMsg_Label">Country <span class="iCIMS_Required">*</span></label>
+   <select id="PersonProfileFields.Country" style="display:none">
+    <option value="">(Make a Selection)</option><option value="CA">Canada</option><option value="US">United States</option></select>
+   <a class="dropdown-container" href="#" id="country-widget"><span class="dropdown-text">(Make a Selection)</span></a>
+   <ul class="dropdown-results"><li class="dropdown-result">Canada</li><li class="dropdown-result">United States</li></ul></div>
+  <div class="iCIMS_TableRow"><label for="PersonProfileFields.State" class="iCIMS_InfoMsg_Label">State</label>
+   <select id="PersonProfileFields.State" style="display:none"><option value="">(Make a Selection)</option>
+    <option value="TX">Texas</option><option value="WA">Washington</option></select>
+   <a class="dropdown-container" href="#"><span class="dropdown-text">(Make a Selection)</span></a></div>
+  <fieldset class="iCIMS_TableRow"><legend>Are you at least 18 years of age? <span class="iCIMS_Required">*</span></legend>
+   <label><input type="radio" name="rcf_18" value="Y"> Yes</label><label><input type="radio" name="rcf_18" value="N"> No</label></fieldset>
+  <div class="iCIMS_TableRow"><label for="rcf_salary" class="iCIMS_InfoMsg_Label">Desired Salary</label><input id="rcf_salary" type="text"></div>
+  <div class="iCIMS_TableRow"><label for="pw1" class="iCIMS_InfoMsg_Label">Password <span class="iCIMS_Required">*</span></label><input id="pw1" type="password"></div>
+  <div class="iCIMS_TableRow"><label for="pw2" class="iCIMS_InfoMsg_Label">Password (re-type) <span class="iCIMS_Required">*</span></label><input id="pw2" type="password"></div>
+  <div class="iCIMS_TableRow"><label for="tz" class="iCIMS_InfoMsg_Label">Timezone <span class="iCIMS_Required">*</span></label>
+   <select id="tz"><option value="">(Make a Selection)</option><option>(GMT-05:00) Eastern Time (US &amp; Canada)</option>
+    <option>(GMT-06:00) Central America</option><option>(GMT-06:00) Central Time (US &amp; Canada)</option>
+    <option>(GMT-07:00) Mountain Time (US &amp; Canada)</option><option>(GMT-08:00) Pacific Time (US &amp; Canada)</option></select></div>
+  <div id="errors" class="iCIMS_Error" style="display:none"></div>
+  <input type="submit" value="Next" id="next1">
+ </div>
+ <div id="page2" style="display:none">
+  <div class="iCIMS_TableRow"><label for="rcf_sponsor" class="iCIMS_InfoMsg_Label">Will you require sponsorship? <span class="iCIMS_Required">*</span></label>
+   <select id="rcf_sponsor"><option value="">(Make a Selection)</option><option>Yes</option><option>No</option></select></div>
+  <input type="submit" value="Submit" id="submit2">
+ </div>
+ <div id="page3" style="display:none"><h2>Voluntary Self-Identification</h2>
+  <div class="iCIMS_TableRow"><label for="eeo_gender" class="iCIMS_InfoMsg_Label">Gender <span class="iCIMS_Required">*</span></label>
+   <select id="eeo_gender"><option value="">(Make a Selection)</option><option>Male</option><option>Female</option><option>I decline to self-identify</option></select></div>
+  <input type="submit" value="Submit" id="submit3">
+ </div>
+ <div id="done" style="display:none"><h2>Thanks for applying!</h2><p>We have received your application.</p>
+ </div>
+</form>
+<pre id="state"></pre>
+<script>
+const $ = (s) => document.querySelector(s);
+// the widget mirrors its hidden <select> (like iCIMS' jQuery dropdowns, which listen to "change")
+document.querySelectorAll("select").forEach((sel) => sel.addEventListener("change", () => {
+  const w = sel.parentElement.querySelector(".dropdown-text");
+  if (w) w.textContent = sel.options[sel.selectedIndex].text;
+  dump();
+}));
+// like iCIMS: after the upload it reads the resume (spinner), then REDRAWS the form with what it found -
+// anything typed before that is lost; it fills names + email, the rest stays for the candidate
+let parsed = 0;
+$("#resume_upload").addEventListener("change", (e) => {
+  $("#resume_name").textContent = e.target.files[0].name;
+  const sp = document.createElement("div");
+  sp.className = "iCIMS_Loading"; sp.textContent = "Uploading your resume, please wait…"; sp.id = "spin";
+  $("#page1").prepend(sp);
+  setTimeout(() => {
+    $("#page1").querySelectorAll("input:not([type=file]):not([type=submit]):not([type=password]), select").forEach((i) => {
+      if (i.type === "radio") i.checked = false; else i.value = "";
+    });
+    document.querySelectorAll(".dropdown-text").forEach((t) => { t.textContent = "(Make a Selection)"; });
+    $("[id='PersonProfileFields.FirstName']").value = "Jane";
+    $("[id='PersonProfileFields.LastName']").value = "Doe";
+    $("[id='PersonProfileFields.Email']").value = "jane@example.com";
+    parsed += 1; sp.remove(); dump();
+  }, 3000);
+  dump();
+});
+document.querySelectorAll("input").forEach((i) => i.addEventListener("input", dump));
+document.querySelectorAll("input").forEach((i) => i.addEventListener("change", dump));
+function dump() {
+  $("#state").textContent = JSON.stringify({
+    first: $("[id='PersonProfileFields.FirstName']").value, last: $("[id='PersonProfileFields.LastName']").value,
+    email: $("[id='PersonProfileFields.Email']").value, country: $("[id='PersonProfileFields.Country']").value,
+    state: $("[id='PersonProfileFields.State']").value,
+    adult: (document.querySelector("input[name=rcf_18]:checked") || {}).value || "",
+    sponsor: $("#rcf_sponsor").value,
+    page: $("#page3").style.display === "block" || $("#done").style.display === "block" ? 3
+      : $("#page2").style.display === "none" ? 1 : 2,
+    pwok: !!$("#pw1").value && $("#pw1").value === $("#pw2").value && $("#pw1").value === "123qwe!@#QWE",
+    tz: $("#tz").value, gender: $("#eeo_gender").value,
+    submitted: $("#done").style.display === "block",
+    resume: ($("#resume_upload").files[0] || {}).name || "", parsed,
+    ...(location.search ? { login: new URLSearchParams(location.search).get("email"), via: new URLSearchParams(location.search).get("via") } : {}) });
+}
+$("#profileform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if ($("#page3").style.display === "block") {           // the last Submit: thank-you page
+    if (!$("#eeo_gender").value) return;
+    $("#page3").style.display = "none"; $("#done").style.display = "block"; dump(); return;
+  }
+  if ($("#page2").style.display !== "none") {             // "Submit" here opens the NEXT page
+    if (!$("#rcf_sponsor").value) return;
+    $("#page2").style.display = "none"; $("#page3").style.display = "block"; dump(); return;
+  }
+  const miss = [];
+  if (!$("[id='PersonProfileFields.FirstName']").value) miss.push("First Name");
+  if (!$("[id='PersonProfileFields.Country']").value) miss.push("Country");
+  if (!$("#pw1").value || $("#pw1").value !== $("#pw2").value) miss.push("Password");
+  if (!$("#tz").value) miss.push("Timezone");
+  if (miss.length) { $("#errors").style.display = "block"; $("#errors").textContent = "Required: " + miss.join(", "); return; }
+  $("#page1").style.display = "none"; $("#page2").style.display = "block"; dump();
+});
+dump();
+</script></body></html>

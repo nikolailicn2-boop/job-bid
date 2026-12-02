@@ -1,0 +1,159 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Full Stack AI Software Engineer</title>
+<style>.dlg{border:1px solid #888;padding:10px;margin:10px;width:380px}.btnwrap{position:relative;display:inline-block}
+[data-automation-id="click_filter"]{position:absolute;inset:0}</style></head>
+<body>
+<header><a data-automation-id="utilityButtonSignIn" href="#">Sign In</a></header>
+<div id="app"></div>
+<pre id="state"></pre>
+<script>
+// Replica of a Workday career site (acme.wd1.myworkdayjobs.com): real page loads between steps,
+// state kept in sessionStorage like a server would. ?verify=1 -> new accounts must verify their email.
+const S = JSON.parse(sessionStorage.getItem("wd") || "null") || { accounts: {}, signedIn: "", resume: "", info: {}, submitted: false, flowLog: [] };
+const save = () => { sessionStorage.setItem("wd", JSON.stringify(S)); document.getElementById("state").textContent = JSON.stringify(S); };
+const BASE = "/en-US/External";
+const go = (p) => { save(); setTimeout(() => { location.href = location.origin + BASE + p; }, 150); };
+const verifyMode = () => sessionStorage.getItem("verifyMode") === "1";
+if (/verify=1/.test(location.search)) sessionStorage.setItem("verifyMode", "1");
+if (/trusted=1/.test(location.search)) sessionStorage.setItem("trustedOnly", "1");
+if (/social=1/.test(location.search)) sessionStorage.setItem("social", "1");
+const social = () => sessionStorage.getItem("social") === "1";
+// some Workday sites first show "Sign in with Google / Apple / LinkedIn / email"
+function optionsPage(note) {
+  // like the real page: the choice lives in Workday's sign-in container ("signInContent")
+  h(`${bar()}<div data-automation-id="signInContent"><h2>Sign In</h2>${note ? `<p>${note}</p>` : ""}
+    <p>We recommend using a valid, active email address to help ensure you receive important notifications.</p>
+    <button type="button" data-automation-id="SignInWithGoogleButton">Sign in with Google</button>
+    <button type="button" data-automation-id="SignInWithLinkedInButton">Sign in with LinkedIn</button>
+    <div>OR</div>
+    <button type="button" data-automation-id="SignInWithEmailButton">Sign in with email</button></div>`);
+  $('[data-automation-id="SignInWithEmailButton"]').onclick = () => { S.flowLog.push("email"); signInPage(""); };
+  $('[data-automation-id="SignInWithGoogleButton"]').onclick = () => { S.flowLog.push("GOOGLE"); };
+}
+if (/existing=1/.test(location.search) && !S.accounts["kevin_willet3220@outlook.com"]) {
+  S.accounts["kevin_willet3220@outlook.com"] = { pw: "123qwe!@#QWE", verified: true, token: "x" };     // made last week
+}
+const app = document.getElementById("app");
+const path = location.pathname.replace(BASE, "");
+const h = (html) => { app.innerHTML = html; };
+const $ = (s) => app.querySelector(s);
+// Workday buttons: only the transparent click_filter on top reacts to clicks
+const wdButton = (id, label) => `<div class="btnwrap"><button data-automation-id="${id}" type="button" tabindex="-1">${label}</button>` +
+  `<div data-automation-id="click_filter" role="button" aria-label="${label}" tabindex="0"></div></div>`;
+const onBtn = (id, fn) => { const b = app.querySelector(`[data-automation-id="${id}"]`); b.parentElement.querySelector('[data-automation-id="click_filter"]').addEventListener("click", fn); };
+const err = (m) => { let e = $("#err"); e.textContent = m; e.style.display = m ? "block" : "none"; };
+const steps = ["Autofill with Resume", "My Information", "Application Questions", "Review"];
+const progress = (i) => `<ol data-automation-id="progressBar">${steps.map((s, k) => k === i ? `<li data-automation-id="progressBarActiveStep" aria-current="step">${s}</li>` : `<li>${s}</li>`).join("")}</ol>`;
+
+const inApply = () => path.startsWith("/apply/");
+const bar = () => (inApply() ? progress(0) : "");
+const afterLogin = () => go(inApply() ? path : "/apply/autofillWithResume");
+function signInPage(note) {
+  h(`${bar()}<div data-automation-id="signInContent"><h2>Sign In</h2>${note ? `<p>${note}</p>` : ""}<div id="err" data-automation-id="errorMessage" role="alert" style="display:none"></div>
+    <label for="em">Email Address*</label><input id="em" data-automation-id="email" type="text">
+    <label for="pw">Password*</label><input id="pw" data-automation-id="password" type="password">
+    ${wdButton("signInSubmitButton", "Sign In")}
+    <p>Don't have an account yet? <button type="button" data-automation-id="createAccountLink">Create Account</button></p>
+    <button type="button" data-automation-id="forgotPasswordLink">Forgot your password?</button></div>`);
+  $('[data-automation-id="createAccountLink"]').onclick = () => { sessionStorage.setItem("loginMode", "create"); createPage(); };
+  onBtn("signInSubmitButton", () => {
+    const a = S.accounts[$("#em").value];
+    if (!a || a.pw !== $("#pw").value) return err("ERROR: Wrong email address or password.");
+    if (!a.verified) return err("ERROR: Your account has not been verified. Please verify your account using the link sent to your email.");
+    S.signedIn = $("#em").value; S.flowLog.push("signin"); afterLogin();
+  });
+}
+
+function createPage() {
+  h(`${bar()}<h2>Create Account</h2><p>Password Requirements: A numeric character …</p>
+    <div id="err" data-automation-id="errorMessage" role="alert" style="display:none"></div>
+    <label for="em">Email Address*</label><input id="em" data-automation-id="email" type="text">
+    <label for="pw">Password*</label><input id="pw" data-automation-id="password" type="password">
+    <label for="pw2">Verify New Password*</label><input id="pw2" data-automation-id="verifyPassword" type="password">
+    <p>Candidate Privacy Policy - <a href="#">https://www.example.com/privacy-policy/workforce.html</a></p>
+    <label><input type="checkbox" data-automation-id="createAccountCheckbox" id="agree"> I Agree</label>
+    ${wdButton("createAccountSubmitButton", "Create Account")}
+    <p>Already have an account? <button type="button" data-automation-id="signInLink">Sign In</button></p>`);
+  $('[data-automation-id="signInLink"]').onclick = () => { sessionStorage.setItem("loginMode", "signin"); signInPage(""); };
+  onBtn("createAccountSubmitButton", () => {
+    const em = $("#em").value, pw = $("#pw").value;
+    if (!em || !pw) return err("ERROR: required fields");
+    if (pw !== $("#pw2").value) return err("ERROR: Passwords do not match");
+    if (!/[0-9]/.test(pw) || !/[A-Z]/.test(pw) || !/[^A-Za-z0-9]/.test(pw) || pw.length < 8) return err("ERROR: password requirements");
+    if (!$("#agree").checked) return err("ERROR: You must agree to the terms");
+    if (S.accounts[em]) return err("ERROR: An account using this email address already exists.");
+    S.accounts[em] = { pw, verified: !verifyMode(), token: "tok" + Math.random().toString(36).slice(2, 8) };
+    sessionStorage.setItem("lastToken", S.accounts[em].token);
+    S.flowLog.push("created");
+    if (verifyMode()) { save(); sessionStorage.setItem("loginMode", "signin");
+      return signInPage("We've sent you a verification email. Please verify your account before signing in."); }
+    if (social()) { save(); return optionsPage("Your account has been created. Please sign in."); }
+    S.signedIn = em; afterLogin();
+  });
+}
+
+if (path.startsWith("/job/")) {
+  h(`<h1>Full Stack AI Software Engineer</h1><a data-automation-id="adventureButton" role="button" href="#">Apply</a><p>Remote (USA) · Full time</p>`);
+  $('[data-automation-id="adventureButton"]').onclick = (e) => {
+    e.preventDefault();
+    if (sessionStorage.getItem("trustedOnly") === "1" && !e.isTrusted) return;   // ignores simulated clicks
+    if (app.querySelector(".dlg")) return;
+    S.flowLog.push("apply-" + (e.isTrusted ? "mouse" : "script"));
+    app.insertAdjacentHTML("beforeend", `<div class="dlg" role="dialog"><h2>Start Your Application</h2>
+      <a role="button" data-automation-id="autofillWithResume" href="#">Autofill with Resume</a>
+      <a role="button" data-automation-id="applyManually" href="#">Apply Manually</a>
+      <a role="button" data-automation-id="useMyLastApplication" href="#">Use My Last Application</a></div>`);
+    $('[data-automation-id="autofillWithResume"]').onclick = (ev) => { ev.preventDefault(); S.flowLog.push("autofill"); go("/apply/autofillWithResume"); };
+    $('[data-automation-id="applyManually"]').onclick = (ev) => { ev.preventDefault(); go("/apply/myInformation"); };
+  };
+} else if (path.startsWith("/login")) {
+  if (/mode=create/.test(location.search)) createPage();
+  else signInPage(/sent=1/.test(location.search) ? "We've sent you a verification email. Please verify your account before signing in." : "");
+} else if (path.startsWith("/activate/")) {
+  const tok = path.split("/").pop();
+  const acc = Object.values(S.accounts).find((a) => a.token === tok);
+  if (acc) { acc.verified = true; S.flowLog.push("verified"); }
+  save();
+  signInPage(acc ? "Your account has been activated. Please sign in." : "Invalid link");
+} else if (path.startsWith("/apply/")) {
+  if (!S.signedIn) {                     // progress bar + loading first, the account form a moment later
+    h(`${progress(0)}<p data-automation-id="loadingSpinner">Loading…</p><input type="text" aria-label="Search" style="display:none">`);
+    setTimeout(() => (social() ? optionsPage("") : sessionStorage.getItem("loginMode") === "signin" ? signInPage("") : createPage()), 1800);
+  } else if (path === "/apply/autofillWithResume") {
+    h(`${progress(0)}<h2>Autofill with Resume</h2><p>Make completing your job application easier by uploading your resume or CV.</p>
+      <div data-automation-id="file-upload-drop-zone">Drop file here or <button type="button" data-automation-id="select-files">Select file</button>
+      <input type="file" data-automation-id="file-upload-input-ref" style="position:absolute;opacity:0;width:1px;height:1px"></div>
+      <div id="up">${S.resume ? "Successfully Uploaded! " + S.resume : ""}</div>
+      <div data-automation-id="pageFooter">${wdButton("pageFooterNextButton", "Continue")}</div>`);
+    $('input[type=file]').onchange = (e) => { S.resume = e.target.files[0].name; save(); $("#up").textContent = "Successfully Uploaded! " + S.resume; };
+    onBtn("pageFooterNextButton", () => go("/apply/myInformation"));
+  } else if (path === "/apply/myInformation") {
+    h(`${progress(1)}<h2>My Information</h2><div id="err" data-automation-id="errorMessage" role="alert" style="display:none"></div>
+      <div data-automation-id="formField-legalName--firstName"><label for="fn">First Name<abbr title="required">*</abbr></label><input id="fn" type="text"></div>
+      <div data-automation-id="formField-legalName--lastName"><label for="ln">Last Name<abbr title="required">*</abbr></label><input id="ln" type="text"></div>
+      <div data-automation-id="formField-phoneNumber"><label for="ph">Phone Number<abbr title="required">*</abbr></label><input id="ph" type="text" value="${S.resume ? "+1 555 0100" : ""}"></div>
+      <div data-automation-id="pageFooter">${wdButton("pageFooterNextButton", "Save and Continue")}</div>`);
+    onBtn("pageFooterNextButton", () => {
+      const v = { first: $("#fn").value, last: $("#ln").value, phone: $("#ph").value };
+      if (!v.first || !v.last || !v.phone) return err("Errors Found: required");
+      Object.assign(S.info, v); go("/apply/questions");
+    });
+  } else if (path === "/apply/questions") {
+    h(`${progress(2)}<h2>Application Questions</h2><div id="err" data-automation-id="errorMessage" role="alert" style="display:none"></div>
+      <fieldset><legend>Will you now or in the future require sponsorship?<abbr title="required">*</abbr></legend>
+      <label><input type="radio" name="sp" value="Yes">Yes</label><label><input type="radio" name="sp" value="No">No</label></fieldset>
+      <div data-automation-id="pageFooter">${wdButton("pageFooterBackButton", "Back")}${wdButton("pageFooterNextButton", "Save and Continue")}</div>`);
+    onBtn("pageFooterNextButton", () => {
+      const c = app.querySelector("input[name=sp]:checked");
+      if (!c) return err("Errors Found: required");
+      S.info.sponsor = c.value; go("/apply/review");
+    });
+  } else if (path === "/apply/review") {
+    h(`${progress(3)}<h2>Review</h2><p>${S.info.first} ${S.info.last}</p>
+      <div data-automation-id="pageFooter">${wdButton("pageFooterNextButton", "Submit")}</div>`);
+    onBtn("pageFooterNextButton", () => { S.submitted = true; save();
+      app.insertAdjacentHTML("beforeend", "<h2>Congratulations! Your application has been submitted.</h2>"); });
+  }
+}
+save();
+</script></body></html>

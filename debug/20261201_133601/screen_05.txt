@@ -1,0 +1,65 @@
+[Windows OCR]
+Middle DevOps/SRE Engineer
+@ BidHub
+$ GCORE
+@ ., Poland, Georgia, Serbia, Cyprus
+O Profile
+Job
+Apply
+operational troumesnooung, ana environment consistency across aara processing services. Automatea recumng
+Nikola I
+deployment and configuration procedures, reducing dependence on manual operational steps while supporting consistent
+DETAILS
+execution of application and data pipeline releases. Developed backend automation services and enterprise integration
+•Middle DevOps/SRE Engineer
+workflows, supporting reliable information exchange between operational applications, databases, and downstream
+Gcore
+analytical processing systems. Built ETL pipelines and scheduled data processing workflows, implementing validation
+to this company 4 days ago O
+procedures and operational checks to maintain reliable execution across interconnected enterprise systems. Optimized
+SQL queries and relational database operations supporting data processing applications, reporting workloads, and
+Poland Remote
+recurring operational tasks with attention to database performance. Implemented application monitoring and operational
+Mid Level
+Full time
+diagnostics for scheduled jobs, backend services, and data pipelines to support timely identification of processing failures.
+Salary unspecified
+Maintained cloud-hosted application services and associated deployment configurations, supporting infrastructure
+changes, application availability, and consistent operation of automated processing environments. Investigated
+Found 13 days ago
+application errors, integration failures, and database processing issues, using operational logs and validation results to
+Expiration date unspecified
+identify underlying causes and coordinate remediation. Documented deployment procedures, configuration requirements,
+TLS Hardware Troubleshooting
+DNS Grafana
+Show all
+operational dependencies, troubleshooting workflows, and data processing rules to support maintainability and consistent
+infrastructure-related operational practices.
+Job Qualified!
+Mark as Disqualified
+All criteria were met.
+Full Stack Developer 2017 - 2018
+2
+Zennaxx Technology
+@ BidHub saved you about lh 10m
+O Autofill 14 Fields
+Developed and maintained full-stack web applications deployed within Linux environments, supporting backend
+functionality, frontend interfaces, database connectivity, and application availability requirements. Maintained Linux-
+q Al Answe(9, ang C.L in .hpp!y.
+hosted application configurations and deployment workflows, supporting environment preparation, application updates,
+•É• Apply Agent
+dependency management, and troubleshooting during software releases. Implemented REST API integrations connecting
+backend application services with external systems, supporting consistent data exchange and reliable execution of
+Auto Apply by Agent
+application functionality. Developed relational database queries and application data access workflows, supporting
+reliable data storage, retrieval, and maintenance of backend application functionality. Investigated application
+connectivity issues, backend processing failures, database errors, and frontend integration problems to support stable
+You already applied before!
+operation of deployed web applications. Supported application deployment and maintenance activities, coordinating
+software changes with environment configuration requirements and validating functionality following application updates.
+Tested backend services, REST API endpoints, database operations, and frontend application functionality to identify
+integration defects before software deployment. Maintained technical documentation covering application configuration,
+deployment steps, integration dependencies, and troubleshooting procedures to support consistent maintenance of
+existing software systems.
+Education
++ Add

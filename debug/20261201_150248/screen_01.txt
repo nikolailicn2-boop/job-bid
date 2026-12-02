@@ -1,0 +1,58 @@
+[Windows OCR]
+djinni
+Salaries
+Nikola Ilic
+Jobs
+online Nl
+All jobs / (Other)
+MuleSoft Developer
+MeGaDev e
+O Subscribe D Add to favorites (3 Hide Copy link
+The client is replacing SAP IS-U as its central billing platform (maintenance ends in
+g
+Only from 3 years of experience
+2027) with a new billing platform and is transforming its Salesforce-based sales and
+Your experience: 10 years of experience
+service platform. The developer will support the architecture team and design and build
+the integration layer between the new platforms (TAP, Salesforce) and the SAP and
+g
+Likely within the job's salary range
+The company decided not to disclose the
+legacy systems.
+salary range for the job
+Your expectations: S4000
+Requirements:
+2-4 years of experience as a MuleSoft Developer
+Full Remote
+Energy sector experience (utilities / SAP IS-U / market communication) - mandatory
+g
+Worldwide
+• MuleSoft Anypoint Platform and Anypoint Studio
+Countries where we consider candidates
+DataWeave (data transformation and mapping)
+English Cl - Advanced
+API design and development (RAML/OpenAPl, REST/SOAP)
+Your level: C2 - Proficient
+Anypoint connectors and integration patterns (DB, JMS, File, HTTP)
+SAP integration (IDoc, BAPI, OData)
+Testing and troubleshooting (MUnit)
+(Other)
+O
+• Strong communication skills, quick grasp of technical and business topics,
+team
+player, independent and structured way of working
+Employment: Fulltime
+(D
+Domain: Energy / Utilities
+Outstaff
+Responsibilities:
+Development, maintenance and operation of integration solutions and APIs on the
+MuleSoft Anypoint Platform (Anypoint Studio, Mule Runtime)
+Design and implementation of API-led integrations (System, Process and Experience
+APIs)
+Data transformations and mappings with DataWeave
+Automations and integrations via REST/SOAP APIs and messaging
+Integration of SAP systems (SAP IS-U / TAP) and other legacy systems via IDoc, BAPI,
+OData
+Connection of external systems and cloud platforms (incl. Salesforce)
+Collaboration in the architecture team: integration guidelines, interface design and

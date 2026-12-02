@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "111",
+  "name": "Autobid Fill",
+  "version": "4.0.3",
+  "description": "Connects job application pages and ChatGPT to the Autobid desktop app: reads forms, fills them, attaches the resume, sends prompts to ChatGPT and reads its answers, reads verification codes in Outlook on the web. No real mouse needed.",
+  "host_permissions": [
+    "http://127.0.0.1:47821/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://*.chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "gpt_page.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://jobright.ai/*",
+        "https://*.jobright.ai/*"
+      ],
+      "js": [
+        "jobright_world.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://jobright.ai/*",
+        "https://*.jobright.ai/*"
+      ],
+      "js": [
+        "jobright.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "form_core.js",
+        "mail_web.js",
+        "site_flow.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page_world.js"
+      ],
+      "all_frames": true,
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "debugger"
+  ]
+}

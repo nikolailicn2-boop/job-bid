@@ -1,0 +1,42 @@
+## CANDIDATE PROFILE   (copy to profile.txt, fill in, then Import on tab 4)
+Name: Nikola Ilic
+Email: nikolailicn2@gmail.com
+Phone: +381 62 1113713
+Address: Belgrade, Serbia
+Location: Belgrade, Serbia
+City: Belgrade 
+Country: Serbia
+Zip: 11000
+LinkedIn: https://www.linkedin.com/in/nikola-ilic-a34633442
+# Heard Source answers "How did you hear about this opportunity?" (not in the list: LinkedIn, then Other)
+Heard Source: LinkedIn
+GitHub: github.com/devmachine
+
+Education: B.S. Computer Science, University of Texas at Austin, 2012 - 2016
+GPA: 3.7
+Current company: Globex
+Current job start: 06/2019
+Current title: Senior Software Engineer
+Years of experience: 8
+Salary expectation: $160,000
+Start date: 2 weeks notice
+Authorized to work in the US: Yes
+Citizenship: US citizen
+Require sponsorship: No
+Willing to relocate: No
+Work preference: Remote
+Pronouns: he/him
+
+# Voluntary self-identification (leave out to answer "decline")
+# Gender: ...
+# Race: ...
+# Veteran status: ...
+# Disability: ...
+
+## WORK EXPERIENCE (newest first - used for Workday's My Experience page when no resume JSON exists)
+# Job Title | Company | Location | From (MM/YYYY) | To (MM/YYYY or Present) | Role Description
+Senior Software Engineer | Mercor | Remote | 09/2024 | Present | Built agent systems in Python and Go.
+Software Engineer | Hint Health | San Francisco, CA | 01/2022 | 08/2024 | Developed healthcare platform services.
+
+## SUMMARY / EXPERIENCE (free text - ChatGPT uses it for open questions)
+8 years building backend and agent systems in Python and Go ...

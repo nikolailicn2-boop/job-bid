@@ -1,0 +1,39 @@
+<!doctype html><title>ChatGPT</title>
+<body><main id="thread"></main>
+<form id="composer" onsubmit="return false">
+  <div id="prompt-textarea" contenteditable="true" class="ProseMirror" style="min-height:40px;border:1px solid #ccc"></div>
+  <button id="send" data-testid="send-button" aria-label="Send prompt" disabled>↑</button>
+</form>
+<script>
+// like ChatGPT: Send is enabled when the box has text; while answering a Stop button shows; the answer is
+// streamed in pieces; old answers stay in the thread
+const box = document.getElementById("prompt-textarea"), send = document.getElementById("send"), thread = document.getElementById("thread");
+const MODE = location.hash.slice(1);
+let n = 0;
+box.addEventListener("input", () => { send.disabled = !box.innerText.trim(); });
+function add(role, html) { const d = document.createElement("div"); if (MODE !== "no-role") d.setAttribute("data-message-author-role", role); d.innerHTML = html; thread.appendChild(d); return d; }
+add("assistant", '<pre><code>{"name": "OLD ANSWER", "skills": ["x"]}</code></pre>');   // an earlier answer
+send.addEventListener("click", () => {
+  const q = box.innerText; n++;
+  if (MODE === "virt") {                     // a long chat: old messages leave the page as new ones come
+    while (thread.children.length) thread.removeChild(thread.firstChild);
+    add("user", "<p>an older question</p>");
+  }
+  add("user", "<p></p>").querySelector("p").textContent = q;
+  box.innerHTML = ""; send.disabled = true;
+  window.lastPrompt = q;
+  const stop = document.createElement("button"); stop.setAttribute("data-testid", "stop-button"); stop.textContent = "■";
+  document.getElementById("composer").appendChild(stop);
+  const a = add("assistant", "");
+  const json = q.includes("QUESTIONS") ? '{"answers": {"7": "Because I love it"}}' :
+    '{"name": "Jane Doe", "experience": [{"title": "SWE", "company": "Mercor"}], "skills": ["Go", "Python"]}';
+  const parts = MODE === "text" || MODE === "virt" ? ["Sure! Here is the JSON:\n", json.slice(0, 30), json.slice(30)] :
+    ["Sure!", "<pre><code>" + json.slice(0, 30), json.slice(30) + "</code></pre>"];
+  let i = 0, acc = "";
+  const tick = setInterval(() => {
+    acc += parts[i++];
+    if (MODE === "text" || MODE === "virt") a.textContent = acc; else a.innerHTML = acc;
+    if (i >= parts.length) { clearInterval(tick); setTimeout(() => stop.remove(), 400); }
+  }, 500);
+});
+</script></body>

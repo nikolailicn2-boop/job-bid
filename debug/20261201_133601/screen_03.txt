@@ -1,0 +1,65 @@
+[Windows OCR]
+Middle DevOps/SRE Engineer
+@ BidHub
+$ GCORE
+@ ., Poland, Georgia, Serbia, Cyprus
+O Profile
+Job
+Apply
+Nikola I
+DNS resolution, routing, firewall rules, TLS connectivity, MTU mismatches, packet fragmentation, and throughput
+JOB DETAILS
+degradation using tcpdump and iproute2. Maintained Kubernetes infrastructure across control plane components, CNI
+Middle DevOps/SRE Engineer
+networking, CSI storage, operators, custom resources, ingress controllers, and GPU workload scheduling environments.
+Implemented GitOps deployment workflows using Argo CD, Helm, Helmfile, Git repositories, and CI/CD pipelines to
+Gcore
+maintain version-controlled infrastructure configurations and repeatable releases. Planned infrastructure maintenance
+Applied to this company 4 days ago O
+activities covering firmware updates, BIOS configuration, RAID health, NVMe diagnostics, component replacement,
+Poland Remote
+capacity considerations, and post-maintenance infrastructure validation. Investigated high-performance GPU networking
+issues across RDMA, InfiniBand, RoCE, NCCL communication, and network interface configuration to support reliable
+Mid Level
+Full time
+distributed computational workloads. Coordinated infrastructure incident investigation, root cause analysis, maintenance
+Salary unspecified
+scheduling, and remediation activities while documenting operational procedures, monitoring requirements, and service
+Found 13 days ago
+reliability considerations.
+Expiration date unspecified
+TLS Hardware Troubleshooting
+DNS Grafana
+Show all
+Senior Software Engineer 2023 - 2025
+2
+oo
+Nimi
+Job Qualified!
+Mark as Disqualified
+All criteria were met.
+Developed infrastructure automation workflows using Ansible, Terraform, Python, and Bash to provision Linux servers,
+configure system dependencies, and standardize infrastructure deployment procedures. Performed hardware
+@ BidHub saved you about lh 10m
+troubleshooting across physical server components, including memory, storage, network interfaces, GPUs, and power
+supplies, supporting fault isolation and infrastructure recovery. Configured infrastructure monitoring and alerting using
+O Autofill 14 Fields
+Prometheus, VictoriaMetrics, Grafana, and Alertmanager to track system utilization, hardware health, network
+q Al Answe(9, ang C.L in .hpp!y.
+performance, and production availability. Investigated Linux infrastructure failures using systemd, journald, dmesg, kernel
+diagnostics, SMART storage metrics, and network interface statistics to identify underlying operational problems.
+•É• Apply Agent
+Resolved networking issues involving routing, DNS, firewall configuration, TLS certificates, MTU settings, jumbo frames,
+Auto Apply by Agent
+and connectivity using tcpdump, Wireshark, ethtool, and iproute2. Maintained Kubernetes environments by
+troubleshooting control plane services, container networking, persistent storage, ingress configuration, workload
+scheduling, and operator-managed infrastructure resources. Automated infrastructure configuration changes through Git-
+@ You already applied before!
+based workflows, Argo CD, Helm charts, Helmfile, and CIICD pipelines, supporting controlled and reproducible
+deployment operations. Supported GPU-enabled infrastructure by configuring NVIDIA drivers, CUDA dependencies,
+NVIDIA Container Toolkit, GPU device plugins, and monitoring capabilities for accelerated workloads. Maintained
+virtualized and cloud infrastructure environments using OpenStack, KVM, and QEMU technologies, supporting compute
+provisioning, resource management, and infrastructure lifecycle operations. Participated in production incident response,
+root cause analysis, infrastructure maintenance planning, and capacity management while applying service-level
+indicators to operational reliability assessments.
+Automation & Data Engineer 2019 - 2022

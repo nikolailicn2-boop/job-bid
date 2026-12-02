@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Software Engineer - Acme Careers</title></head>
+<body><header><a href="/">Acme Careers</a> <input type="search" placeholder="Search jobs"></header><main id="app"></main><pre id="state"></pre>
+<script>
+// A typical company career site (not Greenhouse / Ashby / Workday / iCIMS): job page -> Apply Now (new
+// window) -> Log In (with "Sign up") -> Create your account -> Log In -> application form -> Thank you.
+const S = JSON.parse(sessionStorage.getItem("gs") || "null") || { accounts: {}, user: "", flow: [], app: null, submitted: false };
+const save = () => { sessionStorage.setItem("gs", JSON.stringify(S)); document.getElementById("state").textContent = JSON.stringify(S); };
+const go = (p) => { save(); setTimeout(() => { location.href = location.origin + p; }, 150); };
+const app = document.getElementById("app"), $ = (q) => app.querySelector(q), path = location.pathname;
+const h = (x) => { app.innerHTML = x; };
+const err = (m) => { $("#err").textContent = m; $("#err").style.display = "block"; };
+if (/code=1/.test(location.search)) S.needCode = true;
+if (path.startsWith("/jobs/")) {
+  h(`<h1>Software Engineer</h1><p>Austin, TX · Full time</p><a class="btn" href="/apply/123" target="_blank">Apply Now</a>
+     <h2>About the role</h2><p>Build things.</p>`);
+  $("a.btn").addEventListener("click", (e) => { if (!e.isTrusted) e.preventDefault(); });   // popup blocker
+} else if (path.startsWith("/apply/")) {
+  if (!S.user) { S.flow.push("apply"); go("/login"); }
+  else {
+    h(`<h1>Apply: Software Engineer</h1><form id="f">
+      <label for="fn">Full Name *</label><input id="fn" required>
+      <label for="em">Email *</label><input id="em" type="email" required>
+      <label for="ph">Phone *</label><input id="ph" type="tel" required>
+      <label for="cv">Resume *</label><input id="cv" type="file"><span id="cvn"></span>
+      <label for="src">How did you hear about this opportunity? *</label>
+      <select id="src" required><option value="">Select…</option><option>Indeed</option><option>Company website</option><option>Other</option></select>
+      <fieldset><legend>Are you a U.S. person (U.S. citizen or permanent resident) as defined by export regulations? *</legend>
+        <label><input type="radio" name="usp" value="Yes">Yes</label><label><input type="radio" name="usp" value="No">No</label></fieldset>
+      <label for="why">Why do you want to work here?</label><textarea id="why"></textarea>
+      <div id="err" role="alert" style="display:none"></div>
+      <button type="submit">Submit Application</button></form>`);
+    $("#cv").onchange = (e) => { $("#cvn").textContent = e.target.files[0].name; };
+    $("#f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const usp = (app.querySelector("input[name=usp]:checked") || {}).value || "";
+      if (!$("#fn").value || !$("#src").value || !usp) return err("Please complete all required fields.");
+      S.app = { name: $("#fn").value, email: $("#em").value, phone: $("#ph").value, source: $("#src").value, usp,
+                resume: ($("#cv").files[0] || {}).name || "", why: $("#why").value };
+      S.submitted = true; save(); h("<h2>Thank you for applying!</h2><p>We received your application.</p>");
+    });
+  }
+} else if (path.startsWith("/login")) {
+  h(`<h1>Log In</h1>${/created=1/.test(location.search) ? "<p>Your account was created. Please log in.</p>" : ""}
+    <div id="err" role="alert" style="display:none"></div>
+    <label for="le">Email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password">
+    <button type="button" id="login">Log In</button>
+    <p>Don't have an account? <a href="/signup" id="su">Sign up</a></p>`);
+  $("#login").onclick = () => {
+    const a = S.accounts[$("#le").value];
+    if (!a || a.pw !== $("#lp").value) return err("Invalid email or password.");
+    S.user = $("#le").value; S.flow.push("login");
+    if (S.needCode && !S.codeOk) { go("/verify"); return; }
+    go("/apply/123");
+  };
+} else if (path.startsWith("/verify")) {
+  h(`<h1>Check your email</h1><p>We sent a 6-digit verification code to your email. Enter it below.</p>
+    <div id="err" role="alert" style="display:none"></div>
+    <div class="otp"><span>${[0,1,2,3,4,5].map((i) => `<input class="d" maxlength="1" inputmode="numeric" aria-label="Digit ${i + 1}">`).join("")}</span></div>
+    <button type="button" id="ver">Verify</button> <button type="button" id="again">Resend code</button>`);
+  $("#ver").onclick = () => {
+    const c = Array.from(app.querySelectorAll("input.d")).map((i) => i.value).join("");
+    S.typedCodes = (S.typedCodes || []).concat([c]);
+    if (c !== "482913") return err("That code is not valid.");
+    S.codeOk = true; S.flow.push("code"); go("/apply/123");
+  };
+} else if (path.startsWith("/signup")) {
+  h(`<h1>Create your account</h1><div id="err" role="alert" style="display:none"></div>
+    <label for="sf">First Name *</label><input id="sf"><label for="sl">Last Name *</label><input id="sl">
+    <label for="se">Email *</label><input id="se" type="email"><label for="sph">Phone</label><input id="sph" type="tel">
+    <label for="sp1">Password *</label><input id="sp1" type="password"><label for="sp2">Confirm Password *</label><input id="sp2" type="password">
+    <label><input type="checkbox" id="terms"> I agree to the Terms of Use</label>
+    <button type="button" id="create">Create Account</button><p>Already have an account? <a href="/login">Log in</a></p>`);
+  $("#create").onclick = () => {
+    const em = $("#se").value, p1 = $("#sp1").value;
+    if (!$("#sf").value || !$("#sl").value || !em) return err("Please fill in all required fields.");
+    if (!p1 || p1 !== $("#sp2").value) return err("Passwords do not match.");
+    if (!$("#terms").checked) return err("You must agree to the Terms of Use.");
+    if (S.accounts[em]) return err("An account with this email already exists.");
+    S.accounts[em] = { pw: p1, first: $("#sf").value, last: $("#sl").value }; S.flow.push("signup"); go("/login?created=1");
+  };
+}
+save();
+</script></body></html>

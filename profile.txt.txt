@@ -1,0 +1,144 @@
+1
+NIKOLA ILIC
+Senior Fullstack Developer
++381 621 113713 | nikolailicn2@gmail.com | Belgrade, Serbia |
+https://www.linkedin.com/in/nikola-ilic-a34633442
+✓ English C1
+Summary
+Senior Fullstack Developer with 8+ years of professional software engineering experience, specializing in JavaScript, TypeScript,
+React, Next.js, Node.js, and scalable web applications. Experienced in developing complex product workflows, REST APIs,
+PostgreSQL-backed services, cloud infrastructure, and maintainable application architectures. Strong background in automated
+testing, collaborative codebase development, Agile delivery, technical ownership, and production troubleshooting. Combines
+hands-on full-stack engineering with product-oriented decision-making, customer-focused development, and effective
+collaboration across distributed remote teams.
+Core Technical Skills
+Frontend Development
+JavaScript, TypeScript, React, Next.js, HTML, CSS
+Backend Development
+Node.js, NestJS, REST APIs, Asynchronous processing,
+Authentication, Authorization
+Databases
+PostgreSQL, MySQL, Redis, SQL optimization
+Cloud and DevOps
+AWS, Docker, Terraform, CI/CD, Git
+Software Quality
+Unit testing, Integration testing, Automated regression testing,
+Code reviews, Production troubleshooting
+Product Delivery
+Agile, Scrum, Jira, JQL, Technical ownership, Requirements
+analysis, Remote collaboration
+Professional Experience
+Qualdev Inc | April 2025 – Present
+Senior Software Engineer
+Developed and maintained full-stack web application functionality using React, Next.js, and TypeScript, implementing reusable
+frontend components and integrating complex user workflows with backend services and structured application data.
+Designed modular application architectures that separated presentation, business logic, and persistence responsibilities,
+supporting maintainable development, reusable application functionality, and incremental delivery of customer-facing product
+improvements.
+Implemented REST API integrations connecting frontend application workflows with backend services, incorporating input
+validation, authentication, structured response handling, asynchronous operations, and consistent error management across
+interconnected application components.
+Developed customer-facing dashboards and data-driven application interfaces, translating business requirements into interactive
+functionality while coordinating data retrieval, presentation logic, application state, and expected user experience.
+Contributed to application performance optimization through analysis of frontend rendering behavior, network requests, backend
+execution patterns, database interactions, and opportunities to reduce unnecessary processing across application workflows.
+Supported automated software quality practices through unit testing, integration testing, regression verification, and
+implementation reviews, ensuring new application functionality remained compatible with existing features and established
+business requirements.
+Contributed to containerized application delivery and infrastructure automation, supporting consistent development environments,
+application configuration, deployment readiness, production troubleshooting, and maintainability of distributed software services.
+Managed development priorities and technical delivery activities using Jira, JQL, and Agile practices, coordinating implementation
+tasks, clarifying acceptance criteria, monitoring dependencies, and maintaining alignment between customer requirements and
+engineering execution.
+Collaborated with product stakeholders and Customer Success teams to translate feedback into actionable application
+improvements, evaluating implementation complexity, customer impact, and technical tradeoffs before prioritizing development
+work.
+Provided technical guidance through shared codebase development, collaborative code reviews, engineering mentorship,
+architecture discussions, and asynchronous communication, supporting effective knowledge sharing and reliable product delivery
+across remote engineering teams.
+Nimi | February 2023 – January 2025
+Senior Software Engineer
+Implemented full-stack application features using React, Next.js, and TypeScript, connecting reusable frontend components with
+backend APIs and database-driven functionality to support maintainable, interactive customer-facing product experiences.
+Developed application workflows involving user input, asynchronous data retrieval, application state management, structured
+validation, and communication with backend services, maintaining predictable behavior across complex user-facing features.
+Designed HTTP-based application interfaces supporting communication between frontend components and backend services,
+maintaining consistent API contracts, request validation, structured responses, authentication requirements, and predictable
+handling of integration errors.
+Contributed to relational database design and application data processing, implementing structured queries, data relationships,
+validation mechanisms, and migration workflows supporting reliable access to information required by application features.
+Developed customer-facing reporting interfaces and dashboard functionality, coordinating frontend presentation requirements with
+backend data processing, API response formats, business logic, and validation of displayed information.
+Improved application maintainability through targeted refactoring, reusable component development, clearer separation of
+responsibilities, and collaborative implementation reviews while preserving existing functionality through systematic regression
+verification.
+Created automated tests covering application behavior, backend integrations, database operations, and relevant failure scenarios,
+supporting reliable implementation of product features and reducing regression risks during iterative software delivery.
+Supported application release processes through containerized development environments, source control management,
+integration verification, deployment preparation, structured logging, and investigation of issues affecting production application
+functionality.
+Coordinated software delivery activities using Jira and JQL, organizing technical requirements, prioritizing backlog items, defining
+acceptance criteria, monitoring development progress, and resolving implementation dependencies across distributed engineering
+teams.
+Worked closely with developers, product stakeholders, and Customer Success representatives to evaluate feature requirements,
+identify technical constraints, incorporate customer feedback, and deliver application improvements aligned with business
+objectives.
+Invensis | May 2019 – December 2022
+Automation & Data Engineer
+Developed Python-based automation and data processing components supporting business application workflows, implementing
+reusable processing logic, structured validation, and integration with operational systems and downstream application services.
+Implemented REST API integrations between internal applications and external services, managing request construction,
+authentication, structured response processing, error handling, and transformation of information required by automated business
+workflows.
+Designed SQL-based data extraction and transformation logic using relational databases, applying joins, aggregations, filtering,
+and validation rules to support dependable processing of operational and analytical business information.
+Developed ETL and ELT workflows supporting ingestion, transformation, and delivery of structured datasets, incorporating data
+validation and exception handling to maintain consistency across interconnected application and reporting processes.
+Contributed to customer-facing dashboards and reporting solutions by coordinating data processing requirements, backend
+integrations, aggregation logic, and validation of information presented through application interfaces and business reporting
+workflows.
+Implemented asynchronous and scheduled processing components for recurring operational tasks, incorporating execution
+monitoring, retry behavior, exception management, and reusable program structures to support dependable application and
+automation functionality.
+Developed automated verification routines covering transformation logic, integration behavior, database operations, and expected
+processing outcomes, supporting regression prevention and maintainable delivery of software automation components.
+Investigated application and processing failures through structured troubleshooting, database analysis, execution monitoring, and
+targeted implementation changes, helping maintain reliable operation of existing software and data processing workflows.
+Coordinated development activities using Agile practices, Jira, and JQL, translating business requirements into structured tasks,
+tracking implementation dependencies, monitoring project progress, and communicating delivery constraints to relevant
+stakeholders.
+Collaborated with distributed engineering and business teams to clarify requirements, evaluate implementation approaches,
+document integration behavior, and deliver maintainable technical solutions aligned with customer needs and operational
+objectives.
+Zennaxx Technology | March 2017 – March 2018
+Full Stack Developer
+Developed full-stack web application features connecting JavaScript-based user interfaces with backend application functionality
+and relational database operations, maintaining separation between presentation logic, business processing, and persistence
+components.
+Implemented responsive frontend interfaces using JavaScript, HTML, and CSS, developing reusable application components,
+interactive forms, input validation, and consistent user feedback across database-driven web application workflows.
+Developed backend application interfaces supporting communication with frontend components, implementing HTTP request
+handling, structured JSON responses, validation rules, and appropriate error management for user-facing application functionality.
+Implemented relational database functionality supporting application requirements, including data retrieval, record creation,
+updates, relationship management, and validation of information used by frontend and backend application features.
+Developed modular business logic supporting application workflows, organizing reusable functions and application components to
+improve maintainability, support incremental feature development, and reduce unnecessary dependencies between interconnected
+software modules.
+Supported application authentication and authorization functionality, implementing controlled access to protected resources and
+consistent handling of invalid or unauthorized requests within database-driven web application features.
+Integrated external services through HTTP-based communication, implementing request processing, response transformation,
+authentication handling, and exception management to support reliable interaction between web applications and third-party
+systems.
+2
+Investigated and resolved software defects across frontend, backend, and database components, reproducing reported issues,
+reviewing execution behavior, and implementing maintainable corrections while preserving existing application functionality.
+Contributed to application testing and shared codebase development through functional verification, API testing, Git-based
+collaboration, implementation reviews, and resolution of integration issues during iterative software development activities.
+Collaborated with developers and business stakeholders to clarify application requirements, evaluate implementation approaches,
+document technical decisions, and deliver maintainable software functionality aligned with expected user and business
+requirements.
+Education
+Bachelor's Degree in Computer Science
+University of Belgrade
+April 2012 – April 2016
+3

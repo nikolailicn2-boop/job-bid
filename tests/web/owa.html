@@ -1,0 +1,55 @@
+<!doctype html><html><head><title>Mail - Jane Doe - Outlook</title></head><body>
+<div role="tree" style="float:left;width:180px">
+  <div role="treeitem" title="Inbox" aria-selected="true" id="f-inbox">Inbox <span>2</span></div>
+  <div role="treeitem" title="Junk Email" aria-selected="false" id="f-junk">Junk Email <span>1</span></div>
+  <div role="treeitem" title="Sent Items" aria-selected="false">Sent Items</div>
+</div>
+<div role="tablist" id="pivots" style="float:left"><button role="tab" name="Focused" id="p-focused" aria-selected="true">Focused</button><button role="tab" name="Other" id="p-other" aria-selected="false">Other</button></div>
+<div role="listbox" id="list" style="float:left;width:400px"></div>
+<div id="pane" style="float:left;width:500px"></div>
+<script>
+const now = new Date(); const hm = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const DATA = {
+  inbox: [
+    { from: "LinkedIn", subject: "Jobs you may be interested in", time: hm, preview: "Top jobs for you", body: "Top jobs for you. Senior Engineer at Acme 2026." },
+    { from: "Workday", subject: "Verify your email", time: "11/20/2026", preview: "Your verification code is 111111", body: "Your verification code is 111111" },
+  ],
+  other: [
+    { from: "Acme Workday", subject: "Activate your candidate account", time: hm, preview: "Please activate your account",
+      body: "Hello Jane,\nPlease activate your candidate account:", link: "https://acme.wd1.myworkdayjobs.com/en-US/careers/activate/abc123" },
+  ],
+  junk: [
+    { from: "Greenhouse", subject: "Security code for your application to Livefront", time: hm,
+      preview: "Hi Jane, Copy and paste this code into the security code field…",
+      body: "Hi Jane,\n\nCopy and paste this code into the security code field on your application:\n\nHk7pQ2xa\n\nAfter you enter the code, resubmit your application." },
+  ],
+};
+let folder = "inbox", pivot = "focused";
+function render() {
+  const list = document.getElementById("list"); list.innerHTML = "";
+  document.getElementById("pane").innerHTML = "";
+  document.getElementById("f-inbox").setAttribute("aria-selected", folder === "inbox");
+  document.getElementById("f-junk").setAttribute("aria-selected", folder === "junk");
+  document.getElementById("pivots").style.display = folder === "inbox" ? "" : "none";
+  document.getElementById("p-focused").setAttribute("aria-selected", pivot === "focused");
+  document.getElementById("p-other").setAttribute("aria-selected", pivot === "other");
+  for (const m of DATA[folder === "inbox" && pivot === "other" ? "other" : folder]) {
+    const o = document.createElement("div");
+    o.setAttribute("role", "option");
+    o.setAttribute("aria-label", `${m.from} ${m.subject} ${m.time} ${m.preview}`);
+    o.innerHTML = `<div>${m.from}</div><span title="${m.subject}" class="subjectLine">${m.subject}</span><span>${m.time}</span><div>${m.preview}</div>`;
+    o.addEventListener("click", () => setTimeout(() => {
+      document.getElementById("pane").innerHTML = "";
+      const b = document.createElement("div"); b.setAttribute("aria-label", "Message body"); b.innerText = m.body;
+      if (m.link) { const a = document.createElement("a"); a.href = m.link; a.textContent = "Activate account"; b.appendChild(a); }
+      document.getElementById("pane").appendChild(b);
+    }, 300));
+    list.appendChild(o);
+  }
+}
+document.getElementById("p-focused").addEventListener("click", () => setTimeout(() => { pivot = "focused"; render(); }, 300));
+document.getElementById("p-other").addEventListener("click", () => setTimeout(() => { pivot = "other"; render(); }, 300));
+document.getElementById("f-inbox").addEventListener("click", () => setTimeout(() => { folder = "inbox"; render(); }, 400));
+document.getElementById("f-junk").addEventListener("click", () => setTimeout(() => { folder = "junk"; render(); }, 400));
+render();
+</script></body></html>
